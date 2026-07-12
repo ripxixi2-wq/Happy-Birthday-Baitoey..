@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday My Candy! 💖</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Mitr:wght@300;500;700&display=swap');
+
+        :root {
+            --kitty-pink: #FFB7C5;
+            --kitty-dark-pink: #FF6B8B;
+            --kitty-yellow: #FFD15C;
+            --kitty-white: #FFF5F7;
+        }
+
+        body {
+            font-family: 'Mitr', sans-serif;
+            background-color: var(--kitty-white);
+            color: #4A4A4A;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            background-image: radial-gradient(var(--kitty-pink) 15%, transparent 16%),
+                              radial-gradient(var(--kitty-pink) 15%, transparent 16%);
+            background-size: 60px 60px;
+            background-position: 0 0, 30px 30px;
+        }
+
+        .floating-decorations {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 1; 
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 40px auto;
+            background: rgba(255, 255, 255, 0.95);
+            border: 8px solid var(--kitty-pink);
+            border-radius: 30px;
+            padding: 30px;
+            box-shadow: 0 10px 25px rgba(255, 107, 139, 0.2);
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .kitty-bow {
+            font-size: 50px;
+            margin-bottom: 10px;
+            animation: pulse 1.5s infinite;
+        }
+
+        h1 {
+            color: var(--kitty-dark-pink);
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 0px var(--kitty-yellow);
+            margin-top: 0;
+        }
+
+        .photo-frame-container {
+            margin: 30px auto;
+            position: relative;
+            width: 280px;
+            height: 280px;
+        }
+
+        .photo-frame {
+            width: 100%;
+            height: 100%;
+            border: 8px solid var(--kitty-dark-pink);
+            border-radius: 20px;
+            overflow: hidden;
+            background: #fff0f3;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block; 
+        }
+
+        .btn-interactive {
+            background-color: var(--kitty-dark-pink);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 0px #d64969;
+            transition: 0.2s;
+            margin: 10px 5px;
+            font-family: 'Mitr', sans-serif;
+            position: relative;
+            z-index: 20; 
+        }
+
+        .btn-interactive:active {
+            transform: translateY(5px);
+            box-shadow: 0 0px 0px #d64969;
+        }
+
+        .gift-box-section {
+            margin: 30px 0;
+        }
+
+        .gift-svg {
+            width: 100px;
+            margin: 0 auto;
+            cursor: pointer;
+            transition: transform 0.3s;
+            font-size: 70px;
+        }
+
+        .wish-card {
+            display: none;
+            background: #FFF;
+            border: 3px dashed var(--kitty-pink);
+            border-radius: 20px;
+            padding: 20px;
+            margin-top: 20px;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .music-player {
+            margin-top: 30px;
+            background: rgba(255, 183, 197, 0.2);
+            padding: 15px;
+            border-radius: 20px;
+            border: 2px solid var(--kitty-pink);
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(105vh) scale(0.5); opacity: 0; }
+            15% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="floating-decorations" id="decorationsContainer"></div>
+
+    <div class="container">
+        <div class="kitty-bow">🎀💝🎀</div>
+        
+        <h1>Happy Birthday นะคะคนดี! 💖</h1>
+        <p style="font-size: 1.2rem; font-weight: bold; color: var(--kitty-dark-pink);">~ สุขสันต์วันเกิดเบบี๋ของเค้า ~</p>
+
+        <div class="photo-frame-container">
+            <div class="photo-frame">
+                <img src="742929568_1556080006191851_2083352416535044815_n.jpg" alt="Our Memory">
+            </div>
+        </div>
+
+        <div>
+            <button class="btn-interactive" onclick="spawnDecorations('💖')">โปรยหัวใจ 💕</button>
+            <button class="btn-interactive" onclick="spawnDecorations('🎈')">ปล่อยลูกโป่ง 🎈</button>
+            <button class="btn-interactive" onclick="spawnDecorations('🐱')">ปล่อยคิตตี้ 🐱</button>
+        </div>
+
+        <div class="gift-box-section">
+            <p style="font-weight: 500;">🎁 มีของขวัญมาให้ ลองกดเปิดดูสิ! 👇</p>
+            <div class="gift-svg" id="giftBox" onclick="openGift()">🎁</div>
+            
+            <div class="wish-card" id="wishCard">
+                <h3>💌 ถึง... เบบี๋สุดที่รัก 💌</h3>
+                <p>สุขสันต์วันเกิดเบบี๋ของเค้า ปีนี้ 17 เเล้ว ขอใหห้เธอมีความสุขเยอะๆน้า ไม่เจ็บไม่ป่วยร่างกายเเข็งเเรง ขอบคุณนะที่อยู่ข้างๆเค้าเสมอไม่เตยจะทิ้งเค้าไปไหนเต้าดีใจมากมากเลยนะที่ได้อวดพรวันเกิดปีนี้เป็นปีที่2เเล้วขอให้เค้าได้อวดพรวันเกิดเธอเรื่อยๆเลยนะ 🐱✨💕</p>
+                <p style="text-align: right; font-weight: bold; color: var(--kitty-dark-pink);">- จากแฟนผู้น่ารักของคุณ -</p>
+            </div>
+        </div>
+
+        <div class="music-player">
+            <p style="margin: 0 0 10px 0; font-size: 0.9rem; font-weight: 500; color: var(--kitty-dark-pink);">🎵 เพลงบรรเลงความหมายดีๆ สำหรับเธอ (คู่ชีวิต - Music Box)</p>
+            <div style="position: relative; width: 100%; height: 120px; overflow: hidden; border-radius: 12px;">
+                <iframe width="100%" height="120" 
+                        src="" 
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture;" 
+                        allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openGift() {
+            document.getElementById('giftBox').innerHTML = "🔓🎉";
+            document.getElementById('wishCard').style.display = "block";
+            for(let i=0; i<30; i++) { setTimeout(() => spawnDecorations('🌸'), i * 50); }
+        }
+
+        function spawnDecorations(emoji) {
+            const container = document.getElementById('decorationsContainer');
+            if (!container) return;
+            for (let i = 0; i < 6; i++) {
+                const element = document.createElement('div');
+                element.innerHTML = emoji;
+                element.style.position = 'fixed';
+                element.style.bottom = '-50px';
+                element.style.left = (Math.random() * 100) + 'vw'; 
+                element.style.fontSize = (Math.random() * 25 + 25) + 'px';
+                element.style.pointerEvents = 'none';
+                element.style.zIndex = '1'; 
+                const duration = Math.random() * 2 + 3;
+                element.style.animation = `floatUp ${duration}s ease-in-out forwards`;
+                container.appendChild(element);
+                setTimeout(() => { element.remove(); }, duration * 1000);
+            }
+        }
+    </script>
+</body>
+</html>
